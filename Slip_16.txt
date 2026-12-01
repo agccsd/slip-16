@@ -1,0 +1,103 @@
+SLIP 16
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+================================================================================
+Question:
+Create react application to demonstrate concept of virtual DOM by comparing traditional DOM vs react rendering through a counter example.
+
+
+File Name:
+App.jsx
+
+Required Setup:
+No extra npm packages required.
+
+Program:
+import React, { useState } from "react";
+
+function App() {
+  // React Virtual DOM state
+  const [reactCount, setReactCount] = useState(0);
+
+  // Traditional Real DOM manipulation
+  function handleTraditionalIncrement() {
+    const domElement = document.getElementById("traditional-count");
+    const currentValue = Number(domElement.innerText);
+    domElement.innerText = currentValue + 1;
+  }
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>Virtual DOM vs Traditional DOM Comparison</h2>
+
+      <div style={{ border: "1px solid #ccc", padding: "15px", marginBottom: "15px" }}>
+        <h3>1. React Virtual DOM Counter</h3>
+        <p>Updates only the changed text node via Virtual DOM diffing.</p>
+        <h4>Count: {reactCount}</h4>
+        <button onClick={() => setReactCount(reactCount + 1)}>
+          Increment (Virtual DOM)
+        </button>
+      </div>
+
+      <div style={{ border: "1px solid #ccc", padding: "15px" }}>
+        <h3>2. Traditional Real DOM Counter</h3>
+        <p>Directly queries and mutates the browser DOM node via getElementById.</p>
+        <h4>
+          Count: <span id="traditional-count">0</span>
+        </h4>
+        <button onClick={handleTraditionalIncrement}>
+          Increment (Traditional DOM)
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================================================
+Original Question:
+Write a Python program to implement Agglomerative clustering on a synthetic dataset.
+
+Required Libraries:
+pip install matplotlib scikit-learn
+
+
+Program:
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import AgglomerativeClustering
+
+# Generate synthetic dataset with 100 samples and 3 centers
+X, y = make_blobs(
+    n_samples=100,
+    centers=3,
+    random_state=42
+)
+
+# Apply Agglomerative Hierarchical Clustering
+model = AgglomerativeClustering(n_clusters=3)
+labels = model.fit_predict(X)
+
+# Visualize the resulting clusters
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap="viridis")
+plt.title("Agglomerative Clustering")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.show()
+
+print("Cluster Labels:")
+print(labels)
+
+How to Run:
+1. Save the code as slip16_q2.py
+2. Install libraries: pip install matplotlib scikit-learn
+3. Run the script: python slip16_q2.py
